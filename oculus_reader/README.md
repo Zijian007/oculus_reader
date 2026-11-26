@@ -1,4 +1,14 @@
-First follow then steps from [README.md](../README.md) in the repository root. Then install the packages from *requirements.txt* and continue the introduction in [README.dm](../README.md) in the root folder to run the code.
+## Python installation
+
+From the repository root, use an activated Python virtual environment:
+
+```bash
+python -m pip install -e .
+python -I -c 'import oculus_reader.reader; print(oculus_reader.reader.__file__)'
+```
+
+The reader uses ADB and the packaged APK. Device setup and Git LFS requirements are in the [repository README](../README.md).
+Use [the Android project](../app_source/README.md) to build a custom APK.
 
 ## Scripts description
 

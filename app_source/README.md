@@ -27,7 +27,7 @@ In order to compile the code you need to download the Oculus Quest SDK version 1
     sdk.dir=/home/<username>/Android/Sdk
     ndk.dir=/home/<username>/Android/Sdk/ndk/<NDK_version>
     ```
-- In SDK root edit the `settings.properties` file. Replace the the `rootProject.name` and `include` lines with:
+- The repository provides [the Gradle settings](Projects/Android/settings.gradle) for the SDK and app modules. The expected module paths are:
 ```
 rootProject.name = "OculusTeleop"
 
@@ -40,8 +40,7 @@ include ':oculus_reader:app_source:Projects:Android'
 
 - Select *Open an Existing Project*, find the repository path, and open: app_source/Projects/Android/build.gradle
 - The source code resides in the 'app_source/Src' folder.
-- When ready, build the APK with menu Build -> Build App Bundle(s) / APK(s) -> Build APK(s). Locate file and replace the APK in the repository
-- Reinstall APK with `python oculus_reader/install.py --reinstall`
+- Use Android Studio’s Build APK(s) action and locate the debug APK in the Android module’s build output. Pass its path as `APK_path` to `OculusReader.install()` when testing a custom build.
 
 ## Run the code
 
