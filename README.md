@@ -69,12 +69,12 @@ If you haven’t used Oculus Quest before, start it and follow the steps to crea
 
 ## How to run the code
 
-If you intend to use the precompiled APK with the predefined behavior, where the position and the pressed buttons are transferred, please follow the steps from the [scripts folder](oculus_reader/README.md). If you plan to extend the app, please read the README from the [app_source folder](app_source/README.md).
+If you intend to use the precompiled APK with the predefined behavior, where the position and the pressed buttons are transferred, please follow the steps from the [scripts folder](src/oculus_reader/README.md). If you plan to extend the app, please read the README from the [app_source folder](app_source/README.md).
 
 ### Communication using the USB cable (easier to set up)
 
 1. Connect Oculus Quest to PC with USB cable. This is required to establish the connection.
-2. Run the exemplary file: `python oculus_reader/reader.py`
+2. Run `python -m oculus_reader --fps` to inspect device-coordinate poses, raw buttons, and host receive age.
 3. (optionally) If ROS is installed on your machine, the current transformation can be visualized using the script [visualize_oculus_transforms.py](oculus_reader/visualize_oculus_transforms.py).
 
 ### Communication over the network (more portable)
@@ -91,7 +91,7 @@ If you intend to use the precompiled APK with the predefined behavior, where the
     `10.0.30.0/19 dev wlan0  proto kernel  scope link  **src **10.0.32.101`
 6. Read the IP address of the device standing after `**src`.
 7. Provide the IP address when creating OculusReader object.
-8. Run the exemplary file: `python oculus_reader/reader.py`
+8. Run `python -m oculus_reader --ip <Quest IP> --fps` to inspect the wireless stream.
 9. (optionally) If ROS is installed on your machine, the current transformation can be visualized using the script [visualize_oculus_transforms.py](oculus_reader/visualize_oculus_transforms.py).
 
 ### Stopping the app from adb
