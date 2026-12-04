@@ -70,26 +70,30 @@ class OculusSession:
         return self._link_state, self._link_detail
 
     def start(self) -> None:
-        if self._worker is not None or self._stop.is_set():
-            return
         with self._lock:
-            if self._worker is not None or self._stop.is_set():
+            if self._worker is not None:
                 return
-            self._worker = threading.Thread(
+            self._stop.clear()
+            self._next_connect_ts = 0.0
+            worker = threading.Thread(
                 target=self._thread_target(self._run),
                 name="oculus-connect",
                 daemon=True,
             )
-            self._worker.start()
+            worker.start()
+            self._worker = worker
 
     def stop(self) -> None:
-        self._stop.set()
-        worker = self._worker
+        with self._lock:
+            self._stop.set()
+            worker = self._worker
         if worker is not None:
             worker.join(timeout=2.0)
             if worker.is_alive():
                 raise TimeoutError("Oculus reconnect worker is still running")
-            self._worker = None
+            with self._lock:
+                if self._worker is worker:
+                    self._worker = None
         self._release_reader()
 
     def _run(self) -> None:
@@ -155,7 +159,7 @@ class OculusSession:
             self._last_connect_error = str(exc)
             if not self._connect_logged:
                 self._connect_logged = True
-                print(f"[oculus] Quest not ready yet, retrying until precheck timeout: {exc}", file=sys.stderr)
+                print(f"[oculus] Quest not ready yet, retrying: {exc}", file=sys.stderr)
             return False
 
     def _handle_sample(self, transforms: dict, buttons: dict, received_at: float) -> None:
@@ -169,7 +173,7 @@ class OculusSession:
         if not error:
             return "等待 Quest ADB 设备（请插 USB、开开发者模式；`lsusb | grep 2833`）"
         if _hmi_only_adb_error(error):
-            return f"等待 Quest 插入（当前 adb 里只有机载 HMI）；{error}"
+            return f"等待 Quest 插入（当前 adb 里只有非 Quest 设备）；{error}"
         return f"未连上 Quest ADB: {error}"
 
     def _refresh_link_detail(self, controller_poses: object) -> None:

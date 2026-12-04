@@ -104,3 +104,21 @@ def test_background_session_reconnects_and_notifies_callbacks():
     assert all(r.stopped for r in readers)
     assert events == ["connect:False", "disconnect", "connect:True"]
     assert len(samples) == 2
+
+    # Session can be cleanly restarted after stop().
+    restarted = threading.Event()
+    readers.clear()
+
+    def restart_factory(**kwargs):
+        reader = _FakeReader(quest_dev, on_sample=kwargs["on_sample"])
+        readers.append(reader)
+        restarted.set()
+        return reader
+
+    session._reader_factory = restart_factory
+    try:
+        session.start()
+        assert restarted.wait(2.0)
+    finally:
+        session.stop()
+    assert len(readers) == 1 and readers[0].stopped
