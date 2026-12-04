@@ -97,6 +97,9 @@ If you intend to use the precompiled APK with the predefined behavior, where the
 ### Stopping the app from adb
 It is possible to stop the app from adb. Use: `adb shell am force-stop com.rail.oculus.teleop`
 
+### Reconnecting session API
+For long-running teleoperation hosts, `oculus_reader.OculusSession` wraps `OculusReader` with a background ADB discovery and reconnect worker, rejecting non-Quest ADB devices and exposing `status()` (`searching_quest` / `waiting_pose`), `start()`, and `stop()`.
+
 ## Citation
 
 If you find this work helpful, please consider citing it using the following reference:
